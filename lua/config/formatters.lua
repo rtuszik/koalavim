@@ -24,6 +24,7 @@ function M.defaults(buf)
         makefile = { "bake" },
         graphql = { "biome" },
         terraform = { "tofu_fmt" } or { "terraform_fmt" },
+        ["terraform-vars"] = { "tofu_fmt" },
         rust = { "rustfmt" },
         c = { "clang-format" },
         toml = has_oxfmt and { "oxfmt" } or { "tombi" },
