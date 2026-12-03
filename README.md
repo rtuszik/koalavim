@@ -2,8 +2,6 @@
 
 # KoalaVim
 
-Opinionated Neovim config with sensible defaults.
-
 Contains a lot of rewrites of [LazyVim](https://github.com/LazyVim/LazyVim) custom config.
 
 Uses [lazy.nvim](https://github.com/folke/lazy.nvim) for plugin management.
@@ -19,12 +17,21 @@ Uses [lazy.nvim](https://github.com/folke/lazy.nvim) for plugin management.
 - lazygit
 - stylua
 - node
+- lua
 
-Install using
+Install the tools with [Homebrew](https://brew.sh) or any other package manager:
 
 ```bash
 brew bundle
 ```
+
+Install the pinned Lua version with [mise](https://mise.jdx.dev):
+
+```bash
+mise install
+```
+
+LSP servers and other tools also come from mise. See [docs/lsp.md](docs/lsp.md).
 
 ## Use
 
@@ -130,7 +137,7 @@ Currently, koalavim contains two plugins related to git interfaces.
 
 - [lazygit-nvim](https://github.com/kdheepak/lazygit.nvim)
 
-This plugin provides integration with the external `lazygit` tui, which is included in the Brewfile.
+This plugin provides integration with the external `lazygit` tui, which must be installed separately (it is in the Brewfile).
 
 - [neogit](https://github.com/NeogitOrg/neogit)
 
@@ -143,6 +150,7 @@ Leader key is `Space`.
 Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-key.
 
 **Find**
+
 | Key | Action |
 |-----|--------|
 | `<leader><space>` | find files |
@@ -151,6 +159,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>fn` | new file |
 
 **Buffers**
+
 | Key | Action |
 |-----|--------|
 | `<S-h>` | previous buffer |
@@ -160,6 +169,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>bb` | switch to other buffer |
 
 **Windows**
+
 | Key | Action |
 |-----|--------|
 | `<C-h/j/k/l>` | navigate windows |
@@ -169,6 +179,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>wm` | maximize window |
 
 **Code**
+
 | Key | Action |
 |-----|--------|
 | `<leader>cf` | format |
@@ -181,6 +192,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `K` | hover |
 
 **Git**
+
 | Key | Action |
 |-----|--------|
 | `<leader>gg` | lazygit |
@@ -191,6 +203,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>gB` | git browse |
 
 **Diagnostics**
+
 | Key | Action |
 |-----|--------|
 | `<leader>xx` | trouble diagnostics |
@@ -201,6 +214,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `]e` / `[e` | next/prev error |
 
 **UI**
+
 | Key | Action |
 |-----|--------|
 | `<leader>e` | file explorer |
@@ -212,6 +226,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>uh` | toggle inlay hints |
 
 **Terminal**
+
 | Key | Action |
 |-----|--------|
 | `<C-/>` | floating terminal |
@@ -219,6 +234,7 @@ Use `<leader>sk` to search all keymaps, or press `<leader>` and wait for which-k
 | `<leader>fT` | terminal (cwd) |
 
 **Other**
+
 | Key | Action |
 |-----|--------|
 | `<leader>u` | undo tree |
