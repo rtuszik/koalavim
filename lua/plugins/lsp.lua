@@ -265,7 +265,25 @@ return {
 
     { "b0o/schemastore.nvim", lazy = true },
 
-    { "williamboman/mason.nvim", build = ":MasonUpdate", config = true },
+    {
+        "williamboman/mason.nvim",
+        build = ":MasonUpdate",
+        opts = { PATH = "skip" },
+        init = function()
+            -- after active mise tools, before shims
+            local mason = vim.fn.stdpath "data" .. "/mason/bin"
+            local shims = vim.fn.expand "~/.local/share/mise/shims"
+            local paths = vim.split(vim.env.PATH, ":")
+            for i, p in ipairs(paths) do
+                if p == shims then
+                    table.insert(paths, i, mason)
+                    vim.env.PATH = table.concat(paths, ":")
+                    return
+                end
+            end
+            vim.env.PATH = mason .. ":" .. vim.env.PATH
+        end,
+    },
 
     {
         "williamboman/mason-lspconfig.nvim",
